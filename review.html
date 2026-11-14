@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>劇評筆記 | 韓劇觀影手帳</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/polaroid.css">
+
+  <!-- CDN: 解析 Markdown 與 YAML Frontmatter -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+</head>
+<body>
+
+  <main class="container">
+    <article id="review-container" class="review-detail-container">
+      <!-- 由 js/review.js 解析 Markdown 並動態注入 -->
+      <div style="padding: 60px; text-align: center; color: var(--text-muted);">
+        <p>翻開手帳筆記中...</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>K-Drama Journal © 2024・純靜態建置，專為 GitHub Pages 打造</p>
+      <p><a href="index.html">返回首頁</a> ｜ 依據 <a href="AGENTS.md">AGENTS.md</a> 規範維護</p>
+    </div>
+  </footer>
+
+  <script src="data/reviews-cache.js"></script>
+  <script src="js/review.js"></script>
+</body>
+</html>

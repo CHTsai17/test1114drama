@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>韓劇觀影手帳 | K-Drama Journal</title>
+  
+  <!-- Google Fonts: 質感黑體與手寫手帳字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/polaroid.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="site-title-badge">✦ 我的追劇小本本 ✦</div>
+      <h1 class="site-title">韓劇觀影手帳</h1>
+      <p class="site-subtitle">「把掉進韓劇裡的每次心動，一頁頁摺好收藏 .ᐟ.ᐟ」</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 搜尋與標籤列 -->
+    <section class="toolbar-section">
+      <div class="search-box-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" class="search-input" placeholder="搜尋劇名、主演或心得關鍵字...">
+      </div>
+
+      <div class="filters-wrapper">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="青春">#青春</button>
+        <button class="filter-btn" data-filter="愛情">#愛情</button>
+        <button class="filter-btn" data-filter="治癒">#治癒</button>
+        <button class="filter-btn" data-filter="有淚">#有淚</button>
+        <button class="filter-btn" data-filter="校園/職場">#校園/職場</button>
+        <button class="filter-btn" data-filter="懸疑">#懸疑</button>
+        <button class="filter-btn" data-filter="喜劇">#喜劇</button>
+      </div>
+    </section>
+
+    <!-- 拍立得卡片網格 -->
+    <section id="drama-grid" class="drama-grid">
+      <!-- 由 js/app.js 動態渲染 -->
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>K-Drama Journal © 2024・純靜態建置，專為 GitHub Pages 打造</p>
+      <p>依據 <a href="AGENTS.md">AGENTS.md</a> 規範維護</p>
+    </div>
+  </footer>
+
+  <!-- 載入備援資料與主程式 -->
+  <script src="data/dramas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

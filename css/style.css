@@ -1,0 +1,203 @@
+/* 全域變數與手帳香芋可可配色設定 (Taro & Cocoa Aesthetic) */
+:root {
+  --bg-primary: #FAF9F8;             /* 純淨燕麥白底色（剔除泛黃泛橘） */
+  --bg-secondary: #F3F0F5;           /* 柔和燕麥粉紫淡底色 */
+  --bg-card: #FFFFFF;
+  --text-main: #3E322A;              /* 沉穩深焙可可咖 */
+  --text-muted: #6B625D;             /* 溫柔灰調深咖 */
+  --text-light: #9E9691;             /* 柔和淡灰棕 */
+  --accent-purple: #795290;          /* 標誌性香芋紫 */
+  --accent-lilac: #A888B5;           /* 柔和淡紫藤 */
+  --accent-lilac-soft: #C4B5D4;      /* 極致柔和淡粉紫 */
+  --accent-cocoa: #4E3629;           /* 濃郁深可可 */
+  --accent-cocoa-light: #8E6E5D;     /* 溫潤牛奶可可 */
+  --border-soft: #EAE5ED;            /* 柔和細緻邊框 */
+  --shadow-polaroid: 0 10px 25px rgba(62, 50, 42, 0.07), 0 3px 8px rgba(62, 50, 42, 0.04);
+  --shadow-hover: 0 18px 35px rgba(62, 50, 42, 0.13), 0 6px 14px rgba(62, 50, 42, 0.07);
+  --font-base: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-handwriting: "Gaegu", "Caveat", "Kalam", cursive, "Noto Sans TC", sans-serif;
+}
+
+/* 基礎重設 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: var(--font-base);
+  line-height: 1.75;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 手帳質感背景（極微弱中性細點紙感） */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(62, 50, 42, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
+  z-index: -1;
+}
+
+/* 頁面容器 */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 頁首 Header */
+.site-header {
+  padding: 50px 0 30px;
+  text-align: center;
+  position: relative;
+}
+
+.site-title-badge {
+  display: inline-block;
+  background: #F8F4FC;
+  padding: 6px 20px;
+  border-radius: 20px;
+  border: 1.5px dashed var(--accent-lilac);
+  font-size: 0.88rem;
+  color: var(--accent-purple);
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: 0.06em;
+  box-shadow: 0 2px 8px rgba(121, 82, 144, 0.08);
+}
+
+.site-title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.site-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  font-family: var(--font-handwriting);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* 工具列：搜尋與標籤篩選 */
+.toolbar-section {
+  margin: 20px 0 40px;
+}
+
+.search-box-wrapper {
+  max-width: 480px;
+  margin: 0 auto 20px;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 20px 14px 44px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 30px;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  outline: none;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.02);
+  transition: all 0.25s ease;
+}
+
+.search-input:focus {
+  border-color: var(--accent-lilac);
+  box-shadow: 0 4px 15px rgba(168, 136, 181, 0.2);
+}
+
+.search-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  font-size: 1rem;
+}
+
+.filters-wrapper {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  color: var(--text-muted);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  background: var(--bg-secondary);
+  color: var(--text-main);
+  border-color: var(--accent-lilac-soft);
+}
+
+.filter-btn.active {
+  background: var(--accent-cocoa);
+  color: #FFFFFF;
+  border-color: var(--accent-cocoa);
+  box-shadow: 0 3px 10px rgba(78, 54, 41, 0.22);
+}
+
+/* 網格區塊：精緻手帳拍立得排版 */
+.drama-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 270px));
+  justify-content: center;
+  gap: 28px 24px;
+  padding: 10px 0 60px;
+}
+
+/* 空狀態提示 */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.empty-state p {
+  font-size: 1.1rem;
+  margin-top: 10px;
+}
+
+/* 頁尾 Footer */
+.site-footer {
+  text-align: center;
+  padding: 40px 20px 50px;
+  border-top: 1px dashed var(--border-soft);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.site-footer p {
+  margin-bottom: 6px;
+}
+
+.site-footer a {
+  color: var(--accent-purple);
+  text-decoration: none;
+}
