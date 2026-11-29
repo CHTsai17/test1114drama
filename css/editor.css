@@ -1,0 +1,378 @@
+/* 寫新筆記後台專用樣式 (Taro & Cocoa Editor Style) */
+
+.editor-page-wrapper {
+  max-width: 860px;
+  margin: 30px auto 60px;
+  padding: 0 20px;
+}
+
+/* 頂部導航列 */
+.editor-top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.back-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: color 0.2s;
+}
+
+.back-home-link:hover {
+  color: var(--accent-purple);
+}
+
+.settings-trigger-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  color: var(--accent-purple);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.settings-trigger-btn:hover {
+  background: #F8F4FC;
+  border-color: var(--accent-lilac);
+}
+
+/* 手帳信紙主卡片 */
+.editor-paper-card {
+  position: relative;
+  background: #FFFFFF;
+  border-radius: 8px;
+  box-shadow: var(--shadow-polaroid);
+  padding: 40px 44px;
+  border: 1px solid #EFEAE3;
+}
+
+/* 頂部霧面紙膠帶 */
+.editor-paper-card::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-0.5deg);
+  width: 120px;
+  height: 26px;
+  background: rgba(168, 136, 181, 0.42);
+  clip-path: polygon(3% 0%, 97% 0%, 100% 100%, 0% 100%);
+  backdrop-filter: blur(2px);
+  z-index: 2;
+}
+
+.editor-header {
+  text-align: center;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px dashed var(--border-soft);
+}
+
+.editor-badge {
+  display: inline-block;
+  background: #F8F4FC;
+  color: var(--accent-purple);
+  padding: 4px 16px;
+  border-radius: 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: 1px dashed var(--accent-lilac);
+  margin-bottom: 8px;
+}
+
+.editor-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.editor-subtitle {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  font-family: var(--font-handwriting);
+  margin-top: 4px;
+}
+
+/* 表單分區 */
+.form-section {
+  margin-bottom: 32px;
+}
+
+.section-legend {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding-left: 10px;
+  border-left: 3px solid var(--accent-purple);
+}
+
+/* 表單排版網格 */
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 20px;
+}
+
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.form-group label .required {
+  color: #D9534F;
+  margin-left: 2px;
+}
+
+.form-group .helper-text {
+  font-size: 0.76rem;
+  color: var(--text-light);
+}
+
+/* 輸入框元件 */
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: 10px 14px;
+  background: #FAF9F8;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  font-size: 0.92rem;
+  color: var(--text-main);
+  font-family: var(--font-base);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  background: #FFFFFF;
+  border-color: var(--accent-lilac);
+  box-shadow: 0 0 0 3px rgba(168, 136, 181, 0.15);
+}
+
+.form-textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* 標籤選擇區 (Pills) */
+.tag-selector-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.tag-pill-btn {
+  background: #FAF9F8;
+  border: 1px solid var(--border-soft);
+  color: var(--text-muted);
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.tag-pill-btn:hover {
+  background: #F3F0F5;
+  color: var(--accent-purple);
+}
+
+.tag-pill-btn.selected {
+  background: var(--accent-purple);
+  color: #FFFFFF;
+  border-color: var(--accent-purple);
+  box-shadow: 0 2px 6px rgba(121, 82, 144, 0.25);
+}
+
+/* 星星評分選擇器 */
+.star-rating-picker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.star-rating-input {
+  width: 90px;
+  padding: 8px 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.star-preview-display {
+  font-size: 1.25rem;
+  color: #F4CE76;
+  letter-spacing: 2px;
+}
+
+/* 底部發布動作區 */
+.editor-submit-bar {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px dashed var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-publish-main {
+  background: var(--accent-purple);
+  color: #FFFFFF;
+  border: none;
+  padding: 14px 44px;
+  border-radius: 30px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 18px rgba(121, 82, 144, 0.28);
+  transition: all 0.25s ease;
+}
+
+.btn-publish-main:hover {
+  background: #68427E;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(121, 82, 144, 0.36);
+}
+
+.btn-publish-main:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 彈出視窗 Modal (設定 Token 與狀態) */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(45, 41, 38, 0.5);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 500px;
+  padding: 30px 32px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.18);
+  position: relative;
+}
+
+.modal-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-step-box {
+  background: #F8F6FA;
+  border: 1px dashed var(--accent-lilac);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 14px 0 20px;
+}
+
+.modal-step-box ol {
+  padding-left: 18px;
+  margin: 6px 0;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn-secondary {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-soft);
+  color: var(--text-main);
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--accent-purple);
+  border: none;
+  color: #FFFFFF;
+  padding: 8px 22px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* RWD 響應式：手機畫面優化 */
+@media (max-width: 768px) {
+  .editor-paper-card {
+    padding: 28px 18px;
+  }
+  .form-grid-2, .form-grid-3 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .editor-title {
+    font-size: 1.45rem;
+  }
+  .btn-publish-main {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -42,12 +42,15 @@
 kdrama-journal/
 ├── index.html               # 首頁：拍立得海報牆、搜尋與標籤篩選
 ├── review.html              # 內頁：單部劇詳細心得展示
+├── editor.html              # 寫新筆記後台：支援手機/電腦一鍵發布到 GitHub
 ├── css/
 │   ├── style.css            # 全域基礎樣式、手帳色調與排版
-│   └── polaroid.css         # 拍立得卡片、相框、紙膠帶與裝飾效果
+│   ├── polaroid.css         # 拍立得卡片、相框、紙膠帶與裝飾效果
+│   └── editor.css           # 寫新筆記後台專用表單樣式
 ├── js/
 │   ├── app.js               # 首頁邏輯（讀取索引、卡片渲染、篩選搜尋）
-│   └── review.js            # 內頁邏輯（Markdown/YAML 解析、動態渲染）
+│   ├── review.js            # 內頁邏輯（Markdown/YAML 解析、動態渲染）
+│   └── editor.js            # 寫新筆記後台邏輯（表單與 GitHub API 同步）
 ├── data/
 │   └── dramas.json          # 劇目總索引（供首頁卡片快速載入）
 ├── content/
