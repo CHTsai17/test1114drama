@@ -97,7 +97,7 @@ function createPolaroidCardHTML(drama) {
     <a href="review.html?id=${encodeURIComponent(drama.id)}" class="polaroid-card">
       <div class="washi-tape"></div>
       <div class="polaroid-photo-wrapper">
-        <img src="${drama.cover_image}" alt="${drama.title}" class="polaroid-img" onerror="this.src='assets/covers/default.jpg'">
+        <img src="${drama.cover_image || 'assets/covers/default.svg'}" alt="${drama.title}" class="polaroid-img" onerror="this.src='assets/covers/default.svg'">
         <div class="rating-pill">
           <span class="star-icon">★</span>
           <span>${drama.rating || "5.0"}</span>

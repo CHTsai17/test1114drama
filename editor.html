@@ -13,6 +13,9 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/polaroid.css">
   <link rel="stylesheet" href="css/editor.css">
+
+  <!-- CDN: 預覽 Markdown 排版 -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body>
 
@@ -31,55 +34,28 @@
       <header class="editor-header">
         <div class="editor-badge">✦ 寫新筆記・手帳後台 ✦</div>
         <h1 class="editor-title">記錄一部新的韓劇</h1>
-        <p class="editor-subtitle">「看完一部韓劇，加一篇劇評 ☕」</p>
+        <p class="editor-subtitle">「隨手寫下感想，交給 AI 幫你整理成漂漂亮亮的手帳頁 .ᐟ.ᐟ」</p>
       </header>
 
+      <div class="ai-hint-banner">
+        <strong>✨ 懶人自動整理流程：</strong>你不用自己查年份、集數、平台或主演！只要填好<strong>劇名、評分與你的真實感想</strong>，按下按鈕後，Gemini AI 會自動幫你：
+        ① 查詢這部劇的基本資料　② 保留你的原本口吻潤飾順句、分成大標段落　③ 融入你的 CP 感與結局感受　④ 讓你<strong>先預覽微調</strong>再發布！
+      </div>
+
       <form id="drama-review-form">
-        <!-- 區塊一：基本資訊 -->
+        <!-- 區塊一：劇名與海報（選填） -->
         <section class="form-section">
-          <div class="section-legend">🎬 基本資訊</div>
+          <div class="section-legend">🎬 是哪一部韓劇呢？</div>
 
           <div class="form-grid-2">
             <div class="form-group">
               <label for="drama-title">中文劇名 <span class="required">*</span></label>
-              <input type="text" id="drama-title" class="form-input" placeholder="例如：淚之女王" required>
+              <input type="text" id="drama-title" class="form-input" placeholder="例如：淚之女王、苦盡柑來遇見你" required>
             </div>
             <div class="form-group">
-              <label for="drama-title-kr">韓文劇名</label>
-              <input type="text" id="drama-title-kr" class="form-input" placeholder="例如：눈물의 여왕">
-            </div>
-          </div>
-
-          <div class="form-grid-3">
-            <div class="form-group">
-              <label for="release-year">播映年份 <span class="required">*</span></label>
-              <input type="number" id="release-year" class="form-input" value="2024" required>
-            </div>
-            <div class="form-group">
-              <label for="episodes">總集數</label>
-              <input type="number" id="episodes" class="form-input" value="16">
-            </div>
-            <div class="form-group">
-              <label for="platform">播放平台</label>
-              <input type="text" id="platform" class="form-input" placeholder="例如：tvN / Netflix">
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="cast-list">主演陣容</label>
-            <input type="text" id="cast-list" class="form-input" placeholder="例如：金秀賢、金智媛、朴成焄（可用逗號隔開）">
-          </div>
-
-          <div class="form-grid-2">
-            <div class="form-group">
-              <label for="cover-image">海報圖片連結 (URL)</label>
-              <input type="text" id="cover-image" class="form-input" placeholder="可貼上網路圖片網址，或留空使用預設圖">
-              <span class="helper-text">留空會自動套用預設手帳海報圖</span>
-            </div>
-            <div class="form-group">
-              <label for="drama-slug">專屬網址 ID (Slug)</label>
-              <input type="text" id="drama-slug" class="form-input" placeholder="自動產生（如：2024-queen-of-tears）">
-              <span class="helper-text">英文字母、數字與連字號，留空會自動依年份產生</span>
+              <label for="cover-image">海報圖片連結 <span class="optional-tag">（選填）</span></label>
+              <input type="text" id="cover-image" class="form-input" placeholder="可貼上網路海報網址，留空套用預設手帳圖">
+              <span class="helper-text">若留空會使用專屬的香芋可可預設封面圖</span>
             </div>
           </div>
         </section>
@@ -92,7 +68,7 @@
             <div class="form-group">
               <label for="rating-input">評分星等 (1.0 ~ 5.0) <span class="required">*</span></label>
               <div class="star-rating-picker">
-                <input type="number" id="rating-input" class="form-input star-rating-input" step="0.1" min="1.0" max="5.0" value="4.8" required>
+                <input type="number" id="rating-input" class="form-input star-rating-input" step="0.1" min="1.0" max="5.0" value="4.5" required>
                 <div id="star-preview" class="star-preview-display">★★★★☆</div>
               </div>
             </div>
@@ -111,9 +87,9 @@
 
           <!-- 題材分類標籤選擇器 -->
           <div class="form-group">
-            <label>題材分類標籤（點擊選取或在右方自行輸入新增）</label>
+            <label>題材分類標籤（點擊選取，也可自行輸入新增）</label>
             <div id="tag-pills-container" class="tag-selector-wrapper">
-              <button type="button" class="tag-pill-btn selected" data-tag="青春">#青春</button>
+              <button type="button" class="tag-pill-btn" data-tag="青春">#青春</button>
               <button type="button" class="tag-pill-btn selected" data-tag="愛情">#愛情</button>
               <button type="button" class="tag-pill-btn" data-tag="治癒">#治癒</button>
               <button type="button" class="tag-pill-btn" data-tag="有淚">#有淚</button>
@@ -132,70 +108,74 @@
 
           <div class="form-grid-2">
             <div class="form-group">
-              <label for="cp-chemistry">男女主角搭檔感（語氣自然順眼就好）</label>
-              <input type="text" id="cp-chemistry" class="form-input" placeholder="例如：兩人同框氛圍很自然耐看，氣質蠻搭的，對手戲看起來舒服順眼">
+              <label for="cp-chemistry">男女主角搭檔感 <span class="optional-tag">（會融入文章內）</span></label>
+              <input type="text" id="cp-chemistry" class="form-input" placeholder="例如：兩人搭起來自然順眼，對手戲看起來很舒服">
             </div>
             <div class="form-group">
-              <label for="ending-satisfaction">結局收官感受</label>
-              <input type="text" id="ending-satisfaction" class="form-input" placeholder="例如：收尾完整，交代得很清楚，沒有爛尾">
+              <label for="ending-satisfaction">結局收官感受 <span class="optional-tag">（會融入文章內）</span></label>
+              <input type="text" id="ending-satisfaction" class="form-input" placeholder="例如：收尾完整，沒有爛尾，看完心情很好">
             </div>
           </div>
 
           <div class="form-group">
-            <label for="summary-quote">首頁卡片呈現的一句話短評 / 印象最深金句</label>
-            <input type="text" id="summary-quote" class="form-input" placeholder="例如：「在整部的最後，畫出了從來沒畫過的人像，象徵著延秀對於他成為了不再變動的人，好有愛！」">
+            <label for="summary-quote">一句話短評 / 印象最深台詞 <span class="optional-tag">（選填，留空由 AI 幫你摘錄）</span></label>
+            <input type="text" id="summary-quote" class="form-input" placeholder="例如：喜歡哪句台詞，或想放在首頁卡片上的一句心得">
           </div>
         </section>
 
-        <!-- 區塊三：詳細心得內文 -->
+        <!-- 區塊三：自由心得輸入區 -->
         <section class="form-section">
-          <div class="section-legend">📝 詳細長篇心得 (Markdown 格式)</div>
+          <div class="section-legend">📝 你的自由心得與碎碎念</div>
           <div class="form-group">
-            <label for="review-body">觀影隨筆與心得 <span class="required">*</span></label>
-            <textarea id="review-body" class="form-textarea" rows="12" required placeholder="寫下你的真實感受吧！已預設幫你準備好章節骨架：">## 觀後總結
-（記錄對這部劇的總體印象、節奏快慢、推薦給什麼樣心情或偏好的觀眾...）
-
-## 角色與搭檔默契
-（聊聊男女主角的表現、角色設定是否討喜、互動火候...）
-
-## 印象深刻的橋段或台詞
-> 摘錄劇中打動你的台詞或難忘的情節片段...
-
-## 追劇隨筆雜記
-（記錄追劇當下的個人心情、共鳴點或想聊的小細節...）</textarea>
+            <label for="review-body">隨便打沒關係，AI 會幫你順句子＋分大標段落 <span class="required">*</span></label>
+            <textarea id="review-body" class="form-textarea" rows="10" required placeholder="像跟朋友聊天一樣把你的感想打下來就好～不用自己想標題、不用怕口語或錯字，AI 會保留你原本的語氣，幫你整理成跟《那年，我們的夏天》一樣舒服好讀的段落！"></textarea>
           </div>
         </section>
 
-        <!-- 發布按鈕 -->
+        <!-- 按鈕區 -->
         <div class="editor-submit-bar">
           <button type="submit" id="btn-submit" class="btn-publish-main">
-            <span>✨ 一鍵發布到手帳</span>
+            <span>✨ AI 整理潤飾並預覽</span>
           </button>
           <span style="font-size: 0.82rem; color: var(--text-light);">
-            點擊後將直接透過 GitHub API 寫入文章與更新首頁卡片
+            按下後會先顯示整理後的預覽，確認滿意才會正式發布到手帳喔！
           </span>
         </div>
       </form>
     </main>
   </div>
 
-  <!-- 彈窗：站長鑰匙設定 (GitHub Token) -->
+  <!-- 彈窗：站長設定 (GitHub Token + Gemini API Key) -->
   <div id="settings-modal" class="modal-overlay">
     <div class="modal-card">
-      <h3 class="modal-title">⚙️ 站長鑰匙設定 (GitHub Token)</h3>
-      <p style="font-size: 0.88rem; color: var(--text-main); line-height: 1.5;">
-        為了讓你能直接在手機上「一鍵免跳轉發布」，需要綁定一次你的 GitHub 專屬鑰匙：
+      <h3 class="modal-title">⚙️ 站長設定（只需綁定一次）</h3>
+      <p style="font-size: 0.86rem; color: var(--text-muted); line-height: 1.5;">
+        這兩組鑰匙只會儲存在你目前這台裝置的瀏覽器中，不會傳給任何第三方或公開到 GitHub。
       </p>
 
       <div class="modal-step-box">
-        <strong>💡 如何取得專屬鑰匙？（只需做一次）：</strong>
+        <strong>🤖 1. 如何免費取得 Gemini AI 鑰匙？</strong>
         <ol>
-          <li>登入 GitHub，前往 <a href="https://github.com/settings/tokens/new" target="_blank" style="color: var(--accent-purple); font-weight: bold;">Tokens 產生頁面</a></li>
-          <li>Note 填寫 <code>kdrama-journal</code>，勾選 <strong><code>repo</code></strong> 權限</li>
-          <li>滑到最下方點綠色按鈕「Generate token」，複製產生的 <code>ghp_...</code> 代碼</li>
-          <li>貼回下方輸入框並按下儲存即可！</li>
+          <li>前往 <a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio</a> 登入 Google 帳號</li>
+          <li>點擊 <strong>「Create API key」</strong>（選免費方案即可）</li>
+          <li>複製 <code>AIza...</code> 開頭的字串貼在下方</li>
         </ol>
-        <span style="color: var(--text-light); font-size: 0.78rem;">* 鑰匙僅儲存在你個人的手機/電腦瀏覽器裡，不會傳送給任何第三方。</span>
+      </div>
+
+      <div class="form-group">
+        <label for="setting-gemini-key">Gemini API Key（負責查詢劇集資訊與潤飾排版）</label>
+        <input type="password" id="setting-gemini-key" class="form-input" placeholder="貼上 AIza... 開頭的字串">
+      </div>
+
+      <hr class="settings-divider">
+
+      <div class="modal-step-box">
+        <strong>🔑 2. GitHub 鑰匙（負責發布到你的手帳網站）</strong>
+        <ol>
+          <li>前往 <a href="https://github.com/settings/tokens/new" target="_blank">GitHub Tokens 頁面</a>，Note 填 <code>kdrama-journal</code></li>
+          <li>勾選 <strong><code>repo</code></strong> 權限後點「Generate token」</li>
+          <li>複製 <code>ghp_...</code> 開頭的字串貼在下方</li>
+        </ol>
       </div>
 
       <div class="form-group">
@@ -204,24 +184,96 @@
       </div>
 
       <div class="form-group">
-        <label for="setting-token">GitHub Personal Access Token (鑰匙)</label>
-        <input type="password" id="setting-token" class="form-input" placeholder="貼上 ghp_ 開頭的字串...">
+        <label for="setting-token">GitHub Personal Access Token</label>
+        <input type="password" id="setting-token" class="form-input" placeholder="貼上 ghp_ 開頭的字串">
       </div>
 
       <div class="modal-actions">
         <button type="button" id="btn-close-settings" class="btn-secondary">取消</button>
-        <button type="button" id="btn-save-settings" class="btn-primary">儲存鑰匙</button>
+        <button type="button" id="btn-save-settings" class="btn-primary">儲存設定</button>
       </div>
     </div>
   </div>
 
-  <!-- 彈窗：發布進度與結果 -->
+  <!-- 彈窗：AI 整理結果預覽與微調 -->
+  <div id="preview-modal" class="modal-overlay">
+    <div class="modal-card preview-modal-card">
+      <h3 class="modal-title" style="color: var(--accent-purple);">✨ AI 已幫你整理好囉！預覽確認</h3>
+      <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+        先看一下自動查到的劇集資訊跟潤飾後的劇評，有哪裡想微調都可以直接改，確認沒問題再按發布！
+      </p>
+
+      <!-- 自動填入的基本資訊（可微調） -->
+      <div class="preview-meta-panel">
+        <div class="preview-meta-header">
+          <span>🎬 自動補齊的劇集資訊</span>
+          <span class="preview-meta-note" id="preview-grounding-note">發布前可快速確認或修改</span>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="form-group" style="margin-bottom: 10px;">
+            <label for="pv-title-kr">韓文劇名</label>
+            <input type="text" id="pv-title-kr" class="form-input">
+          </div>
+          <div class="form-group" style="margin-bottom: 10px;">
+            <label for="pv-year">播映年份</label>
+            <input type="number" id="pv-year" class="form-input">
+          </div>
+          <div class="form-group" style="margin-bottom: 10px;">
+            <label for="pv-episodes">總集數</label>
+            <input type="number" id="pv-episodes" class="form-input">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group" style="margin-bottom: 10px;">
+            <label for="pv-platform">播放平台</label>
+            <input type="text" id="pv-platform" class="form-input">
+          </div>
+          <div class="form-group" style="margin-bottom: 10px;">
+            <label for="pv-slug">網址 ID (Slug)</label>
+            <input type="text" id="pv-slug" class="form-input">
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 10px;">
+          <label for="pv-cast">主演陣容（以頓號或逗號隔開）</label>
+          <input type="text" id="pv-cast" class="form-input">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="pv-summary-quote">首頁卡片一句話短評</label>
+          <input type="text" id="pv-summary-quote" class="form-input">
+        </div>
+      </div>
+
+      <!-- 潤飾後正文預覽 / 編輯切換 -->
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <label style="font-size: 0.9rem; font-weight: 700; color: var(--text-main);">📖 潤飾後的劇評內容</label>
+        <div class="preview-tabs">
+          <button type="button" class="preview-tab-btn active" data-tab="rendered">👀 畫面預覽</button>
+          <button type="button" class="preview-tab-btn" data-tab="raw">✏️ 微調文字</button>
+        </div>
+      </div>
+
+      <div id="preview-rendered-box" class="preview-rendered-box"></div>
+      <textarea id="pv-markdown" class="form-textarea" rows="11" style="display: none;"></textarea>
+
+      <div class="modal-actions">
+        <button type="button" id="btn-back-edit" class="btn-secondary">← 返回修改原稿</button>
+        <button type="button" id="btn-regenerate" class="btn-secondary">🔄 重新潤飾</button>
+        <button type="button" id="btn-confirm-publish" class="btn-primary">🚀 確認發布到手帳</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 彈窗：處理進度與成功結果 -->
   <div id="status-modal" class="modal-overlay">
     <div class="modal-card" id="status-modal-content" style="text-align: center;">
       <h3 class="modal-title" style="justify-content: center; color: var(--accent-purple);">☕ 處理中</h3>
       <div style="margin: 24px 0;">
-        <p id="status-message" style="font-size: 1rem; color: var(--text-main); font-weight: 600;">正在發布至 GitHub...</p>
-        <p style="font-size: 0.82rem; color: var(--text-light); margin-top: 6px;">請稍候幾秒鐘，正在幫你的手帳蓋章存檔...</p>
+        <p id="status-message" style="font-size: 1rem; color: var(--text-main); font-weight: 600;">正在處理中...</p>
+        <p id="status-submessage" style="font-size: 0.84rem; color: var(--text-light); margin-top: 6px;">請稍候幾秒鐘，不要關閉視窗喔～</p>
       </div>
     </div>
   </div>

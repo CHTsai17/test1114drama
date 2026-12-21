@@ -114,7 +114,7 @@ function renderReview(rawText) {
 
     <div class="review-header-section">
       <div class="review-polaroid-frame">
-        <img src="${meta.cover_image || 'assets/covers/default.jpg'}" alt="${meta.title}" onerror="this.src='assets/covers/default.jpg'">
+        <img src="${meta.cover_image || 'assets/covers/default.svg'}" alt="${meta.title}" onerror="this.src='assets/covers/default.svg'">
       </div>
 
       <div class="review-info-meta">

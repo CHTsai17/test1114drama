@@ -13,10 +13,15 @@
 
 ## 2. 技術架構與限制 (Technical Constraints)
 - **託管平台**：GitHub Pages（純靜態網頁託管，無後端伺服器、無資料庫）。
+  - 根目錄必須保留 `.nojekyll` 空檔案，避免 GitHub Pages 自動用 Jekyll 轉檔而吃掉 `.md` 原檔。
 - **核心技術**：原生三件套（Vanilla HTML5 + CSS3 + 原生 JavaScript ES6+）。
 - **外部依賴（透過 CDN 引入，免打包與構建）**：
   - `marked.js`：解析 Markdown 劇評正文並渲染為 HTML。
   - `js-yaml`：解析 Markdown 檔案頂部的 YAML Frontmatter 結構化資料。
+- **AI 輔助與雲端發布**：
+  - `editor.html` 串接 **Gemini API**（`gemini-2.5-flash` 為主、優先搭配 Google Search Grounding 查詢韓文劇名、年份、集數、平台與主演），並將使用者的自由心得保留原本自然口吻、潤飾順句、融入 CP 感與結局感受，分成 `##` 大標段落後先預覽確認。
+  - 發布時透過 **GitHub REST API** 同時寫入 `content/reviews/{slug}.md` 與更新 `data/dramas.json`。
+  - API Key 與 GitHub Token 僅儲存在使用者各自裝置的瀏覽器 `localStorage` 中，嚴禁寫死在程式碼或上傳至 GitHub。
 - **維護與部署流程**：
   - 免安裝 Node.js、免 npm build。
   - 只要將新增的 Markdown 或圖片 `git push` 到 GitHub `main` 分支，GitHub Pages 即自動更新上線。
