@@ -27,13 +27,23 @@ async function initReviewPage() {
       renderReview(window.REVIEWS_CACHE[dramaId]);
       return;
     }
-    showError(`
-      載入劇評檔案失敗。<br>
-      <small style="color: #888;">
-        提示：若直接在電腦瀏覽器雙擊開啟（<code>file://</code> 協定），瀏覽器安全機制會阻擋讀取本機 Markdown 檔案。<br>
-        推送到 GitHub Pages 即可完美展示，或在 VS Code 使用 Live Server 預覽。
-      </small>
-    `);
+    const isFileProtocol = window.location.protocol === "file:";
+    if (isFileProtocol) {
+      showError(`
+        載入劇評檔案失敗。<br>
+        <small style="color: #888;">
+          提示：若直接在電腦瀏覽器雙擊開啟（<code>file://</code> 協定），瀏覽器安全機制會阻擋讀取本機 Markdown 檔案。<br>
+          請使用 <code>啟動手帳網站.bat</code> 或推送到 GitHub Pages 瀏覽。
+        </small>
+      `);
+    } else {
+      showError(`
+        載入劇評檔案失敗（${err.message}）。<br>
+        <small style="color: #888;">
+          找不到檔案 <code>content/reviews/${dramaId}.md</code>，若剛發布請稍候 1 分鐘再重新整理頁面。
+        </small>
+      `);
+    }
   }
 }
 
